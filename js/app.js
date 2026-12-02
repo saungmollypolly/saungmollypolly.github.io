@@ -55,7 +55,7 @@
   /* ---------- sections ---------- */
   const hero = () => `
     <section class="hero"><div class="hero-inner">
-      <div class="avatar-wrap"><img class="avatar" src="assets/img/profile.png" alt="${esc(S.name)}"><span class="avatar-dot"></span></div>
+      <div class="avatar-wrap"><img class="avatar" src="assets/img/profile.png?v=2" alt="${esc(S.name)}"><span class="avatar-dot"></span></div>
       <p class="kicker">Portfolio — 2026</p>
       <h1>${esc(S.name)}</h1>
       <p class="roles">Project Coordinator — Business Analyst — Functional Consultant</p>
