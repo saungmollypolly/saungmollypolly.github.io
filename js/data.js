@@ -7,7 +7,10 @@ window.SITE = {
   linkedin: "https://www.linkedin.com/in/saung-hnin-wai-molly-091427281",
   // Recommendation form storage. Paste your Supabase "Project URL" and "anon public" key here.
   // Leave empty to make the form open an email instead.
-  supabase: { url: "", anonKey: "" },
+  supabase: {
+    url: "https://rsxfummzppmvlwiktgqk.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzeGZ1bW16cHBtdmx3aWt0Z3FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjk3MjcsImV4cCI6MjExMTgwNTcyN30.SlOxY9bVFedXiXCWfJA_5Nv0JO_CfixgIKyOrMS8Lwg",
+  },
   documents: "https://drive.google.com/drive/folders/1XQaoskgPaHLLYDJzK3WMzhjIO3UVzNem?usp=sharing",
   coreCompetencies: ["Project Planning & Coordination","Business Requirements Analysis","HRIS Implementation","PRD / FRD Documentation","User Acceptance Testing","Stakeholder Management","End-User Training & Support","Cross-functional Team Leadership","Software QA & Testing","Client Relationship Management","Timeline Management","Multi-Tasking Efficiency"],
   hrisModules: ["Payroll","Leave & Attendance","Employee Information","Recruitment ATS","Performance Management","Task Management","Travel Management","Claims","Dashboard"],
