@@ -11,8 +11,9 @@ window.SITE = {
     url: "https://rsxfummzppmvlwiktgqk.supabase.co",
     anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzeGZ1bW16cHBtdmx3aWt0Z3FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjk3MjcsImV4cCI6MjExMTgwNTcyN30.SlOxY9bVFedXiXCWfJA_5Nv0JO_CfixgIKyOrMS8Lwg",
   },
-  // Where new-recommendation email alerts go (via formsubmit.co). Leave "" to turn alerts off.
-  alertEmail: "saunghnin.molly@outlook.com",
+  // Email alerts for new recommendations, via web3forms.com (sent to saunghnin.molly@outlook.com).
+  // This key can only send email to that address, so it is safe to publish. Leave "" to turn alerts off.
+  web3formsKey: "39c0fa66-a351-4f17-86a0-3523047c3495",
   documents: "https://drive.google.com/drive/folders/1XQaoskgPaHLLYDJzK3WMzhjIO3UVzNem?usp=sharing",
   coreCompetencies: ["Project Planning & Coordination","Business Requirements Analysis","HRIS Implementation","PRD / FRD Documentation","User Acceptance Testing","Stakeholder Management","End-User Training & Support","Cross-functional Team Leadership","Software QA & Testing","Client Relationship Management","Timeline Management","Multi-Tasking Efficiency"],
   hrisModules: ["Payroll","Leave & Attendance","Employee Information","Recruitment ATS","Performance Management","Task Management","Travel Management","Claims","Dashboard"],

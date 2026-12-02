@@ -327,17 +327,17 @@
       .catch(() => {});
   }
 
-  // Email alert to the site owner via FormSubmit (formsubmit.co). Fire-and-forget:
+  // Email alert to the site owner via Web3Forms (web3forms.com). Fire-and-forget:
   // the recommendation is already saved, so a failed alert never bothers the visitor.
   const notifyOwner = (r) => {
-    if (!S.alertEmail) return;
-    fetch(`https://formsubmit.co/ajax/${S.alertEmail}`, {
+    if (!S.web3formsKey) return;
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        _subject: `New portfolio recommendation from ${r.name}`,
-        _template: "table",
-        _captcha: "false",
+        access_key: S.web3formsKey,
+        subject: `New portfolio recommendation from ${r.name}`,
+        from_name: "Saung Hnin Wai Portfolio",
         Name: r.name, Role: r.role || "-", Company: r.company || "-", Relation: r.relation || "-",
         Recommendation: r.text,
         "To approve": "Supabase dashboard → Porfolio → Table Editor → recommendations → set status to approved",
