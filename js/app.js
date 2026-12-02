@@ -82,23 +82,25 @@
     </div></section>`;
   };
 
+  const recItem = (r, i) => {
+    const preview = r.text.length > 120 ? r.text.slice(0, 120) + "…" : r.text;
+    const role = [r.role, r.company].filter(Boolean).join(" · ");
+    return `<div class="rule">${acc({
+      reveal: true, delay: i * 0.05, btnCls: "fade rec-btn",
+      head: `<div><p class="rec-name">${esc(r.name)}</p><p class="rec-role">${esc(role)}</p><p class="rec-rel">${esc(r.relation)}</p>
+             <p class="quote rec-preview">${esc(preview)}</p></div>${I.chev()}`,
+      body: `<p class="quote indent rec-body">${esc(r.text)}</p>`,
+    })}</div>`;
+  };
+
   const recommendations = () => {
-    const item = (r, i) => {
-      const preview = r.text.length > 120 ? r.text.slice(0, 120) + "…" : r.text;
-      return `<div class="rule">${acc({
-        reveal: true, delay: i * 0.05, btnCls: "fade rec-btn",
-        head: `<div><p class="rec-name">${esc(r.name)}</p><p class="rec-role">${esc(r.role)}</p><p class="rec-rel">${esc(r.relation)}</p>
-               <p class="quote rec-preview">${esc(preview)}</p></div>${I.chev()}`,
-        body: `<p class="quote indent rec-body">${esc(r.text)}</p>`,
-      })}</div>`;
-    };
     const field = (name, label, ph) =>
       `<div><label for="rec-${name}">${label}</label><input id="rec-${name}" name="${name}" placeholder="${esc(ph)}"${name === "name" ? " required" : ""}></div>`;
     return `
     <section class="section tint-20"><div class="container">
       ${header("Testimonials", "Recommendations",
         `<p class="lead">From colleagues, clients, and collaborators. Also on <a href="${esc(S.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>`)}
-      <div>${S.recommendations.map(item).join("")}<div class="rule"></div></div>
+      <div id="recList">${S.recommendations.map(recItem).join("")}<div class="rule"></div></div>
       <div class="leave acc">
         <button class="acc-btn text-btn" aria-expanded="false" style="width:auto">${I.chev()} Leave a Recommendation</button>
         <div class="acc-panel"><div>
@@ -108,10 +110,11 @@
               ${field("company", "Company", "Qutiq Myanmar Co. Ltd")}${field("relation", "Relation", "Former colleague")}
             </div>
             <div><label for="rec-text">Recommendation *</label><textarea id="rec-text" name="text" rows="5" required placeholder="Share your experience working with ${esc(S.name)}..."></textarea></div>
+            <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
             <button type="submit" class="submit">${I.send("ico-sm")} Submit</button>
           </form>
         </div></div>
-        <p class="note" id="recNote" hidden>Thank you — your email app will open so you can send your recommendation.</p>
+        <p class="note" id="recNote" hidden></p>
       </div>
     </div></section>`;
   };
@@ -295,25 +298,73 @@
     }
   });
 
-  // Recommendation form: no backend on a static site, so it opens the visitor's email app pre-filled.
-  const form = document.getElementById("recForm");
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(form));
-      if (!d.name || !d.text) return;
-      const body = `Name: ${d.name}\nRole: ${d.role}\nCompany: ${d.company}\nRelation: ${d.relation}\n\n${d.text}`;
-      window.location.href = `mailto:${S.email}?subject=${encodeURIComponent("Recommendation from " + d.name)}&body=${encodeURIComponent(body)}`;
-      form.reset();
-      const note = document.getElementById("recNote");
-      note.hidden = false;
-      setTimeout(() => (note.hidden = true), 6000);
-    });
-  }
-
   // fade-in on scroll (once)
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
   }), { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Recommendations: saved to Supabase (see supabase-setup.sql) and shown once approved.
+  // If Supabase isn't configured in data.js, the form falls back to opening an email.
+  const db = S.supabase && S.supabase.url && S.supabase.anonKey ? S.supabase : null;
+  const dbFetch = (query, opts = {}) =>
+    fetch(`${db.url.replace(/\/$/, "")}/rest/v1/recommendations${query}`, {
+      ...opts,
+      headers: { apikey: db.anonKey, Authorization: `Bearer ${db.anonKey}`, "Content-Type": "application/json", ...opts.headers },
+    });
+
+  const list = document.getElementById("recList");
+  if (list && db) {
+    dbFetch("?select=name,role,company,relation,text,date&status=eq.approved&order=created_at.desc")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => {
+        if (!rows.length) return;
+        const start = S.recommendations.length;
+        list.lastElementChild.insertAdjacentHTML("beforebegin", rows.map((r, i) =>
+          recItem({ ...r, relation: [r.relation, r.date].filter(Boolean).join(" · ") }, start + i)).join(""));
+        list.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
+      })
+      .catch(() => {});
+  }
+
+  const form = document.getElementById("recForm");
+  if (form) {
+    const note = document.getElementById("recNote");
+    const say = (msg) => { note.textContent = msg; note.hidden = false; setTimeout(() => (note.hidden = true), 8000); };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const name = d.name.trim(), text = d.text.trim();
+      if (!name || !text) return;
+      if (d.website) { form.reset(); return; } // spam bot
+      if (!db) {
+        const body = `Name: ${name}\nRole: ${d.role}\nCompany: ${d.company}\nRelation: ${d.relation}\n\n${text}`;
+        window.location.href = `mailto:${S.email}?subject=${encodeURIComponent("Recommendation from " + name)}&body=${encodeURIComponent(body)}`;
+        form.reset();
+        say("Thank you — your email app will open so you can send your recommendation.");
+        return;
+      }
+      const btn = form.querySelector(".submit");
+      btn.disabled = true;
+      try {
+        const res = await dbFetch("", {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({
+            name, text,
+            role: d.role.trim(), company: d.company.trim(), relation: d.relation.trim(),
+            date: new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }),
+          }),
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        say("Thank you — your recommendation is under review.");
+      } catch {
+        say(`Sorry, that didn't send. Please try again, or email ${S.email}.`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
 })();

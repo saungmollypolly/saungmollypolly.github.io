@@ -27,5 +27,8 @@ assets/img, assets/docs   Images and case-study files
 - **Netlify:** drag the `saung-portfolio` folder onto https://app.netlify.com/drop
 - **GitHub Pages:** push the folder to a repository, then go to Settings → Pages and choose the `main` branch, `/root`.
 
-## Note
-"Leave a Recommendation" opens the visitor's email app with a pre-filled message to you. Base44 stored these in its own database, and a static site has no database. To collect them on the site instead, connect a form service such as Formspree.
+## Recommendation form
+Recommendations are saved to a free Supabase database. They appear on the site only after you approve them.
+- **Setup (once):** create a Supabase project. Run `supabase-setup.sql` in its SQL Editor. Paste the project's URL and its `anon public` key into `supabase` at the top of `js/data.js`.
+- **Approve:** in Supabase, open Table Editor → `recommendations` and change `status` from `pending` to `approved`. To reject one, delete the row.
+- If `supabase` is left empty, the form opens the visitor's email app instead.

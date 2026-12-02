@@ -304,3 +304,4 @@ svg { width: 1rem; height: 1rem; flex-shrink: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; }
 }
+.submit:disabled { opacity: .5; cursor: wait; }

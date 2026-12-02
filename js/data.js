@@ -5,6 +5,9 @@ window.SITE = {
   phone: "+66 82 301 9342",
   location: "Bangkok, Thailand",
   linkedin: "https://www.linkedin.com/in/saung-hnin-wai-molly-091427281",
+  // Recommendation form storage. Paste your Supabase "Project URL" and "anon public" key here.
+  // Leave empty to make the form open an email instead.
+  supabase: { url: "", anonKey: "" },
   documents: "https://drive.google.com/drive/folders/1XQaoskgPaHLLYDJzK3WMzhjIO3UVzNem?usp=sharing",
   coreCompetencies: ["Project Planning & Coordination","Business Requirements Analysis","HRIS Implementation","PRD / FRD Documentation","User Acceptance Testing","Stakeholder Management","End-User Training & Support","Cross-functional Team Leadership","Software QA & Testing","Client Relationship Management","Timeline Management","Multi-Tasking Efficiency"],
   hrisModules: ["Payroll","Leave & Attendance","Employee Information","Recruitment ATS","Performance Management","Task Management","Travel Management","Claims","Dashboard"],
