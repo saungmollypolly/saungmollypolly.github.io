@@ -327,6 +327,24 @@
       .catch(() => {});
   }
 
+  // Email alert to the site owner via FormSubmit (formsubmit.co). Fire-and-forget:
+  // the recommendation is already saved, so a failed alert never bothers the visitor.
+  const notifyOwner = (r) => {
+    if (!S.alertEmail) return;
+    fetch(`https://formsubmit.co/ajax/${S.alertEmail}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `New portfolio recommendation from ${r.name}`,
+        _template: "table",
+        _captcha: "false",
+        Name: r.name, Role: r.role || "-", Company: r.company || "-", Relation: r.relation || "-",
+        Recommendation: r.text,
+        "To approve": "Supabase dashboard → Porfolio → Table Editor → recommendations → set status to approved",
+      }),
+    }).catch(() => {});
+  };
+
   const form = document.getElementById("recForm");
   if (form) {
     const note = document.getElementById("recNote");
@@ -357,6 +375,7 @@
           }),
         });
         if (!res.ok) throw new Error(res.status);
+        notifyOwner({ name, text, role: d.role.trim(), company: d.company.trim(), relation: d.relation.trim() });
         form.reset();
         say("Thank you — your recommendation is under review.");
       } catch {
