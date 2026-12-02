@@ -38,6 +38,7 @@
     ["Projects", "projects.html", "projects"],
     ["Skills", "skills.html", "skills"],
     ["Education", "education.html", "education"],
+    ["Certifications", "certifications.html", "certifications"],
     ["Contact", "contact.html", "contact"],
   ];
   const nav = (page) => `
