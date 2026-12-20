@@ -59,7 +59,7 @@
       <p class="kicker">Portfolio — 2026</p>
       <h1>${esc(S.name)}</h1>
       <p class="roles">Business Analyst (Implementation & QA)</p>
-      <p class="intro">Results-driven Project Coordinator with 2+ years bridging business requirements and technical teams across healthcare, logistics, and finance sectors.</p>
+      <p class="intro">Results-driven Business Analyst with 2+ years bridging business requirements and technical teams across healthcare, logistics, and finance sectors.</p>
       <div class="hero-links">
         <a href="mailto:${esc(S.email)}">${I.mail("ico-sm")} ${esc(S.email)}</a>
         <a href="tel:${S.phone.replace(/\s/g, "")}">${I.phone("ico-sm")} ${esc(S.phone)}</a>
