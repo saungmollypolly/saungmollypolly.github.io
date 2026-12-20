@@ -177,7 +177,7 @@
       group: true, btnCls: "fade sub-btn",
       head: `<div><p class="client-name">${esc(c.name)}</p><p class="sub-sector">${esc(c.sector)}</p></div>${I.chev()}`,
       body: `<div class="indent sub-body">${viewer(c)}<div class="mb-4">${dashList(c.points)}</div><div class="mb-4">${tags(c.modules, "sm")}</div>
-        ${c.portfolioUrl ? `<a class="link-u" href="${esc(c.portfolioUrl)}" target="_blank" rel="noopener noreferrer">${I.ext("ico-sm")} View Full Case Study</a>` : ""}</div>`,
+        ${c.portfolioUrl ? `<a class="link-u" href="${esc(c.portfolioUrl)}" target="_blank" rel="noopener noreferrer">${I.ext("ico-sm")} ${c.portfolioUrl.startsWith("http") ? "View on GitHub" : "View Full Case Study"}</a>` : ""}</div>`,
     })}</div>`;
     const group = (g, i) => `<div class="rule">${acc({
       reveal: true, delay: i * 0.05, btnCls: "fade proj-btn",
