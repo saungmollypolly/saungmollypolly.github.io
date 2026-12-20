@@ -173,11 +173,14 @@
         <div class="thumbs">${c.screens.map((s, i) =>
           `<button class="thumb${i === 0 ? " active" : ""}" data-src="${esc(s)}" data-alt="${esc(c.name)} screen ${i + 1}" aria-label="Show screen ${i + 1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join("")}</div>
       </div>`;
+    const isWeb = (u) => /^https?:/.test(u);
+    const live = (c) => c.portfolioUrl && isWeb(c.portfolioUrl)
+      ? `<a class="live-btn" href="${esc(c.portfolioUrl)}" target="_blank" rel="noopener noreferrer">${I.ext("ico-sm")} Open the Live System</a>` : "";
     const sub = (c) => `<div class="rule">${acc({
       group: true, btnCls: "fade sub-btn",
       head: `<div><p class="client-name">${esc(c.name)}</p><p class="sub-sector">${esc(c.sector)}</p></div>${I.chev()}`,
-      body: `<div class="indent sub-body">${viewer(c)}<div class="mb-4">${dashList(c.points)}</div><div class="mb-4">${tags(c.modules, "sm")}</div>
-        ${c.portfolioUrl ? `<a class="link-u" href="${esc(c.portfolioUrl)}" target="_blank" rel="noopener noreferrer">${I.ext("ico-sm")} ${c.portfolioUrl.startsWith("http") ? "View on GitHub" : "View Full Case Study"}</a>` : ""}</div>`,
+      body: `<div class="indent sub-body">${live(c)}${viewer(c)}<div class="mb-4">${dashList(c.points)}</div><div class="mb-4">${tags(c.modules, "sm")}</div>
+        ${c.portfolioUrl && !isWeb(c.portfolioUrl) ? `<a class="link-u" href="${esc(c.portfolioUrl)}" target="_blank" rel="noopener noreferrer">${I.ext("ico-sm")} View Full Case Study</a>` : ""}</div>`,
     })}</div>`;
     const group = (g, i) => `<div class="rule">${acc({
       reveal: true, delay: i * 0.05, btnCls: "fade proj-btn",
